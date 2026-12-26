@@ -1,7 +1,7 @@
 name: Version Check
 
-# Every PR must bump the root VERSION file (plain "x.y.z"). Release tags it on
-# merge. Used by repos with no package manifest (Go, C++, Shell).
+# A PR that changes the app or its README must bump the root VERSION file (plain
+# "x.y.z"). Release tags it on merge. Used by repos with no package manifest (Go, C++, Shell).
 on:
   pull_request:
     branches: ["master"]
@@ -10,10 +10,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: version-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   version-bumped:
     name: version bumped
+    # Dependabot cannot raise VERSION. A skipped job counts as passed.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,7 +41,7 @@ jobs:
           echo "base=$base" >> "$GITHUB_OUTPUT"
       # Not paths-ignore on the trigger: this job is a required check, so a
       # skipped run leaves the PR pending forever. It always runs and waives the
-      # bump when only .github/ changed.
+      # bump when only files that no user receives changed.
       - name: Does this PR change anything that ships
         id: scope
         env:
@@ -43,7 +50,7 @@ jobs:
           changed=$(git diff --name-only --no-renames "origin/$BASE_REF...HEAD")
           echo "changed files:"; printf '%s\n' "$changed" | sed 's/^/  /'
           total=$(printf '%s\n' "$changed" | grep -c . || true)
-          infra=$(printf '%s\n' "$changed" | grep -cE '^\.github/' || true)
+          infra=$(printf '%s\n' "$changed" | grep -cE '^(\.github/|\.gitmessage$|(AGENTS|CLAUDE|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CHANGELOG)\.md$)' || true)
           echo "total=${total:-0} infra-only=${infra:-0}"
           if [ "${total:-0}" -gt "${infra:-0}" ]; then
             echo "ships=true" >> "$GITHUB_OUTPUT"
@@ -57,7 +64,7 @@ jobs:
           SHIPS: ${{ steps.scope.outputs.ships }}
         run: |
           if [ "$SHIPS" != "true" ]; then
-            echo "Only .github/ changed; version bump not required."
+            echo "Nothing that users receive changed; version bump not required."
             exit 0
           fi
           echo "base=$BASE  pr=$PR"
