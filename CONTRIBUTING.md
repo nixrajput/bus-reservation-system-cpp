@@ -4,7 +4,7 @@ We appreciate your interest in contributing to the Bus Reservation System Manage
 
 ## Code of Conduct
 
-Please review and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). We expect all contributors to be respectful, considerate, and inclusive when interacting with the project and its community.
+Please review and adhere to our [Code of Conduct](https://github.com/nixrajput/.github/blob/main/CODE_OF_CONDUCT.md). We expect all contributors to be respectful, considerate, and inclusive when interacting with the project and its community.
 
 ## How to Contribute
 
@@ -26,7 +26,7 @@ Here are the steps to contribute to this project:
 
 4. Make Changes: Implement your changes and improvements in your local repository. Follow the coding style and best practices of the project.
 
-5. Test Your Changes: Ensure that your changes do not introduce any errors or regressions. Test the website locally to verify that it functions as expected.
+5. Test Your Changes: Ensure that your changes do not introduce any errors or regressions. Build the app and run the smoke test, as the [README](README.md#compilation) describes. If the change affects users, raise `VERSION` and add an entry to `CHANGELOG.md`.
 
 6. Commit Changes: Commit your changes with a clear and descriptive commit message.
 
@@ -56,8 +56,8 @@ Here are the steps to contribute to this project:
 
 ## Reporting Issues
 
-If you encounter any issues or bugs while using the Portfolio Website, please report them on the [Issues](https://github.com/nixrajput/bus-reservation-system-cpp/issues) page of the repository. Provide as much detail as possible to help us understand and address the problem.
+If you encounter any issues or bugs while using the app, please report them on the [Issues](https://github.com/nixrajput/bus-reservation-system-cpp/issues) page of the repository. Provide as much detail as possible to help us understand and address the problem. Never report a vulnerability in a public issue. Follow the [security policy](https://github.com/nixrajput/.github/blob/main/SECURITY.md) instead.
 
 ## Thank You
 
-Thank you for contributing to the Portfolio Website project. Your contributions help make this project better and more valuable to its users. We appreciate your time and effort in making this project a success!
+Thank you for contributing to this project. Your contributions help make this project better and more valuable to its users. We appreciate your time and effort in making this project a success!
